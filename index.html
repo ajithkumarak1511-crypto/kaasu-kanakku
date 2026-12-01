@@ -127,53 +127,214 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 render();tick();setInterval(tick,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 setTimeout(()=>{const s=$('#sp');s.style.opacity=0;setTimeout(()=>s.remove(),450)},1700);
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const b = document.createElement("button");
-  b.textContent = "☰ Menu";
-  b.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99999;padding:10px 14px;border:none;border-radius:999px;background:#0f4c81;color:#fff;font-weight:700;";
-  const m = document.createElement("div");
-  m.style.cssText = "display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:14px;";
-  m.innerHTML = `<div style="background:#fff;color:#111;width:100%;max-width:360px;border-radius:14px;padding:16px;font-family:sans-serif;">
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b>Menu & Settings</b><button id="x1" type="button">✕</button></div>
-    <input id="u1" placeholder="Username" style="width:100%;padding:8px;margin-bottom:8px;box-sizing:border-box;">
-    <input id="p1" type="password" placeholder="PIN / Password" style="width:100%;padding:8px;margin-bottom:8px;box-sizing:border-box;">
-    <button id="c1" type="button" style="padding:8px 12px;margin-right:6px;">Create Account</button>
-    <button id="l1" type="button" style="padding:8px 12px;margin-right:6px;">Login</button>
-    <button id="n1" type="button" style="padding:8px 12px;">Notify</button>
-    <p id="s1" style="font-size:12px;margin-top:10px;"></p>
-  </div>`;
-  document.body.append(b, m);
-  b.onclick = () => m.style.display = "flex";
-  m.querySelector("#x1").onclick = () => m.style.display = "none";
-  m.querySelector("#c1").onclick = () => {
-    const u = u1.value.trim().toLowerCase(), p = p1.value.trim();
-    if (!u || !p) return s1.textContent = "Username & PIN podunga";
-    const acc = JSON.parse(localStorage.getItem("kk_acc") || "{}");
-    acc[u] = p; localStorage.setItem("kk_acc", JSON.stringify(acc));
-    localStorage.setItem("kk_cur", u);
-    localStorage.setItem("kk_data_" + u, JSON.stringify(localStorage.getItem("kk_entries") || "[]"));
-    s1.textContent = "Account created: " + u;
+(function () {
+  const ACC_KEY = "kk_acc_v2", CUR_KEY = "kk_cur_v2";
+  const getAcc = () => { try { return JSON.parse(localStorage.getItem(ACC_KEY) || "{}"); } catch { return {}; } };
+  const setAcc = (o) => localStorage.setItem(ACC_KEY, JSON.stringify(o));
+  const curUser = () => localStorage.getItem(CUR_KEY) || "";
+  const dataKey = (u) => "kk_data_" + encodeURIComponent(u.trim().toLowerCase());
+
+  const snapAll = () => {
+    const out = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k === ACC_KEY || k === CUR_KEY || k.startsWith("kk_data_")) continue;
+      out[k] = localStorage.getItem(k);
+    }
+    return out;
   };
-  m.querySelector("#l1").onclick = () => {
-    const u = u1.value.trim().toLowerCase(), p = p1.value.trim();
-    const acc = JSON.parse(localStorage.getItem("kk_acc") || "{}");
-    if (acc[u] !== p) return s1.textContent = "Thappana details";
-    localStorage.setItem("kk_cur", u);
-    const saved = JSON.parse(localStorage.getItem("kk_data_" + u) || "null");
-    if (saved) localStorage.setItem("kk_entries", JSON.stringify(saved));
-    s1.textContent = "Logged in as " + u;
+
+  const syncUser = () => {
+    const u = curUser();
+    if (u) localStorage.setItem(dataKey(u), JSON.stringify(snapAll()));
   };
-  m.querySelector("#n1").onclick = async () => {
+
+  const restoreUser = (u) => {
+    try {
+      const raw = localStorage.getItem(dataKey(u));
+      if (!raw) return false;
+      const obj = JSON.parse(raw);
+      Object.keys(obj).forEach((k) => localStorage.setItem(k, obj[k]));
+      return true;
+    } catch { return false; }
+  };
+
+  async function sendNativeNotif(title, body) {
     const LN = window.Capacitor?.Plugins?.LocalNotifications;
     if (LN) {
-      await LN.requestPermissions();
-      await LN.schedule({ notifications: [{ title: "Kaasu Kanakku", body: "Notification alert!", id: Date.now() % 100000 }] });
-    } else if ("Notification" in window) {
-      if (Notification.permission !== "granted") await Notification.requestPermission();
-      new Notification("Kaasu Kanakku", { body: "Notification alert!" });
+      const p = await LN.checkPermissions();
+      if (p.display !== "granted") await LN.requestPermissions();
+      await LN.schedule({
+        notifications: [{
+          title: title || "Kaasu Kanakku",
+          body: body || "Notification alert!",
+          id: Math.floor(Math.random() * 1000000) + 1,
+          schedule: { at: new Date(Date.now() + 300) }
+        }]
+      });
+      return true;
     }
-    s1.textContent = "Notification sent";
+    if ("Notification" in window) {
+      if (Notification.permission !== "granted") await Notification.requestPermission();
+      if (Notification.permission === "granted") {
+        new Notification(title || "Kaasu Kanakku", { body: body || "Notification alert!" });
+        return true;
+      }
+    }
+    return false;
+  }
+
+  const origCreateURL = URL.createObjectURL.bind(URL);
+  URL.createObjectURL = function (blob) {
+    if (blob && blob.type === "application/pdf" && window.Capacitor?.Plugins?.Filesystem) {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const b64 = String(reader.result).split(",")[1] || "";
+          const fname = "Kaasu-Kanakku-" + new Date().toISOString().slice(0, 10) + ".pdf";
+          const res = await window.Capacitor.Plugins.Filesystem.writeFile({
+            path: "Download/" + fname,
+            data: b64,
+            directory: "EXTERNAL_STORAGE",
+            recursive: true
+          });
+          await sendNativeNotif("PDF Downloaded", fname + " Downloads-la save aagiduchu.");
+          if (window.Capacitor.Plugins.Share && res?.uri) {
+            await window.Capacitor.Plugins.Share.share({ title: fname, url: res.uri, dialogTitle: "Open or Share PDF" });
+          }
+        } catch (e) {}
+      };
+      reader.readAsDataURL(blob);
+    }
+    return origCreateURL(blob);
   };
-});
+
+  setInterval(syncUser, 2500);
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (curUser()) { restoreUser(curUser()); if (typeof render === "function") render(); }
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "☰ Menu";
+    btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99999;padding:10px 16px;border:none;border-radius:999px;background:#0f4c81;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.3);";
+
+    const modal = document.createElement("div");
+    modal.style.cssText = "display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:14px;";
+    modal.innerHTML = `
+      <div style="background:#fff;color:#111;width:100%;max-width:390px;border-radius:14px;padding:16px;font-family:sans-serif;max-height:90vh;overflow-y:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <b style="font-size:16px;">Kaasu Kanakku</b>
+          <button id="kk-x" type="button" style="border:none;background:#e5e7eb;padding:4px 10px;border-radius:8px;font-weight:700;">✕</button>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-bottom:12px;">
+          <button id="kk-tab-menu" type="button" style="flex:1;padding:8px;border:none;border-radius:8px;background:#0f4c81;color:#fff;font-weight:600;">Menu</button>
+          <button id="kk-tab-set" type="button" style="flex:1;padding:8px;border:none;border-radius:8px;background:#e5e7eb;color:#111;font-weight:600;">Settings</button>
+        </div>
+
+        <div id="kk-badge" style="font-size:12px;background:#f3f4f6;padding:8px;border-radius:8px;margin-bottom:10px;"></div>
+
+        <!-- MENU SECTION -->
+        <div id="kk-sec-menu">
+          <input id="kk-u" placeholder="Username / Mobile" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;">
+          <input id="kk-p" type="password" placeholder="PIN / Password" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;">
+          <div style="display:flex;gap:6px;margin-bottom:10px;">
+            <button id="kk-reg" type="button" style="flex:1;padding:8px;border:none;border-radius:8px;background:#0d9488;color:#fff;font-weight:600;">Create Account</button>
+            <button id="kk-log" type="button" style="flex:1;padding:8px;border:none;border-radius:8px;background:#0f4c81;color:#fff;font-weight:600;">Login</button>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:8px;">
+            <button id="kk-pdf" type="button" style="flex:1;padding:8px;border:1px solid #0f4c81;border-radius:8px;background:#eff6ff;color:#0f4c81;font-weight:600;">Download PDF Report</button>
+            <button id="kk-out" type="button" style="padding:8px 12px;border:1px solid #dc2626;border-radius:8px;background:#fef2f2;color:#dc2626;font-weight:600;">Logout</button>
+          </div>
+        </div>
+
+        <!-- SETTINGS SECTION -->
+        <div id="kk-sec-set" style="display:none;">
+          <button id="kk-ntf" type="button" style="width:100%;padding:9px;margin-bottom:8px;border:1px solid #0f4c81;border-radius:8px;background:#eff6ff;color:#0f4c81;font-weight:600;">Enable & Test Notification</button>
+          <button id="kk-bak" type="button" style="width:100%;padding:9px;margin-bottom:8px;border:1px solid #0d9488;border-radius:8px;background:#f0fdfa;color:#0f766e;font-weight:600;">Backup & Sync Entries Now</button>
+          <div style="font-size:12px;color:#4b5563;background:#f9fafb;padding:8px;border-radius:8px;">
+            <div><b>App:</b> Kaasu Kanakku (Android APK)</div>
+            <div><b>Storage:</b> Local + Account Auto-Sync</div>
+          </div>
+        </div>
+
+        <p id="kk-msg" style="font-size:12px;color:#0f4c81;margin:8px 0 0;min-height:16px;"></p>
+      </div>
+    `;
+
+    document.body.append(btn, modal);
+    const $id = (id) => modal.querySelector("#" + id);
+    const updBadge = () => {
+      const u = curUser();
+      $id("kk-badge").textContent = u ? "Active Account: " + u + " (Auto-Sync ON)" : "Mode: Guest (Account login pannunga)";
+    };
+
+    btn.onclick = () => { syncUser(); updBadge(); modal.style.display = "flex"; };
+    $id("kk-x").onclick = () => modal.style.display = "none";
+
+    $id("kk-tab-menu").onclick = () => {
+      $id("kk-sec-menu").style.display = "block";
+      $id("kk-sec-set").style.display = "none";
+      $id("kk-tab-menu").style.background = "#0f4c81"; $id("kk-tab-menu").style.color = "#fff";
+      $id("kk-tab-set").style.background = "#e5e7eb"; $id("kk-tab-set").style.color = "#111";
+    };
+    $id("kk-tab-set").onclick = () => {
+      $id("kk-sec-menu").style.display = "none";
+      $id("kk-sec-set").style.display = "block";
+      $id("kk-tab-set").style.background = "#0f4c81"; $id("kk-tab-set").style.color = "#fff";
+      $id("kk-tab-menu").style.background = "#e5e7eb"; $id("kk-tab-menu").style.color = "#111";
+    };
+
+    $id("kk-reg").onclick = () => {
+      const u = $id("kk-u").value.trim().toLowerCase(), p = $id("kk-p").value.trim();
+      if (!u || !p) return $id("kk-msg").textContent = "Username & PIN podunga";
+      const acc = getAcc();
+      if (acc[u]) return $id("kk-msg").textContent = "Indha account already irukku. Login pannunga.";
+      acc[u] = p; setAcc(acc);
+      localStorage.setItem(CUR_KEY, u);
+      syncUser(); updBadge();
+      $id("kk-msg").textContent = "Account create aagiduchu: " + u;
+    };
+
+    $id("kk-log").onclick = () => {
+      const u = $id("kk-u").value.trim().toLowerCase(), p = $id("kk-p").value.trim();
+      const acc = getAcc();
+      if (!acc[u] || acc[u] !== p) return $id("kk-msg").textContent = "Username allathu PIN thappu";
+      localStorage.setItem(CUR_KEY, u);
+      restoreUser(u);
+      if (typeof render === "function") render();
+      updBadge();
+      $id("kk-msg").textContent = "Login successful! Pazhaya entries load aagiduchu.";
+    };
+
+    $id("kk-out").onclick = () => {
+      syncUser();
+      localStorage.removeItem(CUR_KEY);
+      updBadge();
+      $id("kk-msg").textContent = "Logout aagiduchu (Entries safe-aa save aagirukku).";
+    };
+
+    $id("kk-pdf").onclick = () => {
+      syncUser();
+      if (typeof dl === "function") {
+        dl();
+        $id("kk-msg").textContent = "PDF Report generate aaguthu...";
+      } else {
+        $id("kk-msg").textContent = "Reports tab-la irukkura Download PDF button-a press pannunga.";
+      }
+    };
+
+    $id("kk-ntf").onclick = async () => {
+      const ok = await sendNativeNotif("Kaasu Kanakku", "Notification & Settings active!");
+      $id("kk-msg").textContent = ok ? "Notification vandhirukkum paarunga!" : "Phone settings-la notification allow pannunga.";
+    };
+
+    $id("kk-bak").onclick = () => {
+      syncUser();
+      $id("kk-msg").textContent = curUser() ? "Ellaa entries-um account-la save aagiduchu!" : "First Menu-la account login pannunga.";
+    };
+  });
+})();
 </script>
 </body>
