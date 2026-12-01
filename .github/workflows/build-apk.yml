@@ -31,8 +31,10 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Set custom app icon
+            - name: Set custom app icon
         run: |
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
           ICON_SRC=""
           if [ -f "icon-512.png" ]; then
             ICON_SRC="icon-512.png"
@@ -41,12 +43,14 @@ jobs:
           fi
           if [ -n "$ICON_SRC" ]; then
             for dir in android/app/src/main/res/mipmap-*; do
+              case "$dir" in
+                *anydpi-v26) continue ;;
+              esac
               cp "$ICON_SRC" "$dir/ic_launcher.png"
               cp "$ICON_SRC" "$dir/ic_launcher_round.png"
               cp "$ICON_SRC" "$dir/ic_launcher_foreground.png"
             done
           fi
-
       - name: Fix Kotlin duplicate classes
         run: |
           cat << 'EOF' >> android/app/build.gradle
