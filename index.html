@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Kaasu Kanakku</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2F7A6B"><link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F6F3;--card:#FFFFFF;--ink:#23332F;--mut:#5E6F6A;--pri:#2F7A6B;--onp:#FFFFFF;--line:#DCE5E0;--mint:#DDEFE8;--peach:#FDE8D7;--lav:#E4DFF7;--bad:#B4531A;--good:#1F6B5C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A18;--card:#1E2724;--ink:#E8F0ED;--mut:#9FB0AA;--pri:#4FB39F;--onp:#0F1B18;--line:#2E3A36;--mint:#22362F;--peach:#3A2D22;--lav:#2B2942;--bad:#F2A074;--good:#7FD6C2}}
+:root[data-theme="dark"]{--bg:#141A18;--card:#1E2724;--ink:#E8F0ED;--mut:#9FB0AA;--pri:#4FB39F;--onp:#0F1B18;--line:#2E3A36;--mint:#22362F;--peach:#3A2D22;--lav:#2B2942;--bad:#F2A074;--good:#7FD6C2}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
+button,input{font-family:inherit}
+#app{max-width:430px;margin:0 auto;padding:20px 16px 110px;display:flex;flex-direction:column;gap:14px}
+h1,h2{font-family:'Space Grotesk',sans-serif;margin:0}h1{font-size:24px}h2{font-size:18px}
+.card{background:var(--card);border-radius:22px;padding:16px}
+.hero{background:var(--pri);color:var(--onp);border-radius:26px;padding:20px}
+.big{font:700 38px 'Space Grotesk',sans-serif;margin:2px 0 12px}
+.bar{height:10px;background:rgba(128,128,128,.3);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:6px}.hero .bar{background:rgba(255,255,255,.3)}.hero .bar i{background:var(--onp)}
+.sp{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sm{font-size:12px;color:var(--mut)}.st{border-radius:20px;padding:14px}.st b{font:700 19px 'Space Grotesk',sans-serif;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;border-radius:20px;padding:10px 14px;min-height:44px;background:var(--card);color:var(--ink);font-weight:600;font-size:13px}.chip.on{background:var(--pri);color:var(--onp)}
+input{width:100%;box-sizing:border-box;height:46px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:var(--card);color:var(--ink);font-size:15px}
+input[type=checkbox]{width:22px;height:22px}label{display:block;font-size:12px;color:var(--mut)}label input{margin-top:6px}
+.btn{width:100%;height:52px;border:0;border-radius:26px;background:var(--pri);color:var(--onp);font-weight:700;font-size:16px}.btn.o{background:transparent;border:1px solid var(--pri);color:var(--pri)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.ic{width:40px;height:40px;border-radius:13px;background:var(--mint);color:var(--good);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.x{background:none;border:0;color:var(--mut);min-width:44px;min-height:44px;font-size:16px}
+.cb{display:flex;align-items:center;gap:10px;height:28px;font-size:13px}.cb .bar{flex:1}.cb span:first-child{width:72px}.cb b{width:84px;text-align:right}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(398px,calc(100% - 32px));height:64px;background:var(--card);border-radius:32px;box-shadow:0 4px 20px rgba(0,0,0,.16);display:flex;justify-content:space-around;align-items:center;z-index:5}
+nav button{background:none;border:0;color:var(--mut);font-weight:600;font-size:12px;min-width:56px;min-height:44px}nav button.on{color:var(--pri)}nav .plus{width:48px;height:48px;min-width:0;border-radius:24px;background:var(--pri);color:var(--onp);font-size:28px}
+.ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);transition:opacity .4s}
+#sheet{align-items:stretch;justify-content:flex-end;background:rgba(0,0,0,.45)}#sheet .pn{background:var(--bg);border-radius:28px 28px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto;max-width:430px;width:100%;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(398px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none;box-sizing:border-box}
+</style></head><body>
+<div id="app"></div>
+<nav aria-label="Main"><button id="n-home" onclick="go('home')">Home</button><button id="n-rep" onclick="go('rep')">Reports</button><button class="plus" aria-label="Add entry" onclick="openAdd()">+</button><button id="n-bud" onclick="go('bud')">Alerts</button></nav>
+<div id="sheet" class="ov" style="display:none"></div><div id="toast" role="status"></div>
+<div id="sp" class="ov"><svg width="104" height="104" viewBox="0 0 512 512" role="img" aria-label="Kaasu Kanakku logo"><defs><clipPath id="c"><rect width="512" height="512" rx="120"/></clipPath></defs><g clip-path="url(#c)"><rect width="512" height="512" fill="#2F7A6B"/><path d="M316 0h64v140l-32-26-32 26z" fill="#F4A261"/><g fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M165 200H355"/><path d="M165 260H355"/><path d="M295 200a62 62 0 0 1 0 124H165l140 120"/></g></g></svg><h1 style="font-size:34px">Kaasu Kanakku</h1><div class="sm">Every rupee, tracked simply</div><div class="sm" style="margin-top:60px">Powered by <b>AK</b></div></div>
+<script>
+const K='kk1';let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{tx:[],budget:3000000,rem:{on:true,time:'21:00',last:''},bills:[],al:{},log:[]};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=p=>(p/100).toLocaleString('en-IN',{maximumFractionDigits:2}),R=p=>'\u20B9'+num(p);
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ymd(new Date());
+const sum=(l,t)=>l.filter(x=>x.t===t).reduce((a,x)=>a+x.a,0);
+const daysTo=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
+const nextM=d=>{const[y,m,a]=d.split('-').map(Number),dim=new Date(y,m+1,0).getDate();return ymd(new Date(y,m,Math.min(a,dim)))};
+const EC=['Food','Travel','Bills','Shopping','Health','Rent','Fun','Other'],CC=['Salary','Business','Gift','Other'];
+let tab='home',per='1Y',from='',to='',add={t:'d',cat:'Food',a:'',n:'',d:''};
+function range(){if(per==='C')return[from||today(),to||today()];const t=new Date(),m={'1M':1,'3M':3,'6M':6,'1Y':12}[per],f=new Date(t.getFullYear(),t.getMonth()-m+1,1);return[ymd(f),ymd(t)]}
+const inR=(f,t)=>S.tx.filter(x=>x.d>=f&&x.d<=t);
+const cats=l=>{const o={};l.filter(x=>x.t==='d').forEach(x=>o[x.c]=(o[x.c]||0)+x.a);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+const months=(f,t)=>{const o=[];let[y,m]=f.split('-').map(Number);const[y2,m2]=t.split('-').map(Number);while(y<y2||(y===y2&&m<=m2)){o.push(y+'-'+pad(m));m++;if(m>12){m=1;y++}}return o};
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',6500)}
+function notify(t,b){S.log.unshift({t:Date.now(),m:b});S.log=S.log.slice(0,8);save();toast(b);try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'){if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png'})).catch(()=>{});else new Notification(t,{body:b})}}catch(e){}try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}if(tab==='bud')render()}
+function checkBudget(){if(!S.budget)return;const m=today().slice(0,7),sp=sum(S.tx.filter(x=>x.d.startsWith(m)),'d'),p=sp/S.budget*100;
+if(p>=100&&S.al[m]!=='100'){S.al[m]='100';notify('Budget alert','Budget mudinjidhuchu! '+R(sp)+' selavu aayiduchu.')}
+else if(p>=80&&p<100&&!S.al[m]){S.al[m]='80';notify('Budget alert','Budget-la 80% selavu aayiduchu. '+R(S.budget-sp)+' mattum meedhi.')}save()}
+function tick(){const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),td=today();
+if(S.rem.on&&hm>=S.rem.time&&S.rem.last!==td){S.rem.last=td;if(!S.tx.some(x=>x.d===td))notify('Kaasu Kanakku','Inniku selavu add panneengala? Oru nimisham eduthu note pannunga.');else save()}
+S.bills.forEach(b=>{const dd=daysTo(b.due),st=dd<0?'o':dd===0?'0':dd===1?'1':null;if(st&&b.n!==b.due+st){b.n=b.due+st;notify('Bill reminder',b.t+' '+R(b.a)+(st==='o'?' due date thaandiduchu':st==='0'?' inniku due':' naalaikku due'));if(b.rep&&st!=='1')b.due=nextM(b.due)}});save()}
+function go(t){tab=t;render()}
+const row=x=>`<div class="row"><div class="ic">${esc(x.c[0])}</div><div style="flex:1;min-width:0"><b>${esc(x.c)}</b><div class="sm">${esc(x.n||'')} ${x.d}</div></div><b style="color:var(--${x.t==='d'?'bad':'good'})">${x.t==='d'?'-':'+'}${R(x.a)}</b><button class="x" aria-label="Delete entry" onclick="del(${x.id})">\u2715</button></div>`;
+const sorted=l=>[...l].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
+function del(id){if(!confirm('Intha entry-a delete pannalaama?'))return;S.tx=S.tx.filter(x=>x.id!==id);save();render()}
+function vHome(){const m=today().slice(0,7),ml=S.tx.filter(x=>x.d.startsWith(m)),sp=sum(ml,'d'),cr=sum(ml,'c'),pc=S.budget?Math.round(sp/S.budget*100):0,left=S.budget-sp,td=sum(S.tx.filter(x=>x.d===today()),'d');
+return `<div><div class="sm">${new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</div><h1>Vanakkam</h1></div>
+<div class="hero"><div style="font-size:13px">Spent this month</div><div class="big">${R(sp)}</div><div class="bar"><i style="width:${Math.min(100,pc)}%"></i></div><div class="sp"><span>${pc}% of ${R(S.budget)}</span><span>${left>=0?R(left)+' left':R(-left)+' over'}</span></div></div>
+<div class="g3"><div class="st" style="background:var(--mint)"><span class="sm">Credits</span><b>${R(cr)}</b></div><div class="st" style="background:var(--lav)"><span class="sm">Balance</span><b>${R(cr-sp)}</b></div><div class="st" style="background:var(--peach)"><span class="sm">Today</span><b>${R(td)}</b></div></div>
+<h2>Recent</h2><div class="card">${S.tx.length?sorted(S.tx).slice(0,10).map(row).join(''):'<div class="sm">Innum entry illa. Keezha + thattunga.</div>'}</div>`}
+function vRep(){const[f,t]=range(),L=inR(f,t),cr=sum(L,'c'),dr=sum(L,'d'),cs=cats(L);
+return `<h1>Reports</h1><div class="chips">${[['1M','1 Month'],['3M','3 Months'],['6M','6 Months'],['1Y','1 Year'],['C','Custom']].map(p=>`<button class="chip ${per===p[0]?'on':''}" onclick="per='${p[0]}';render()">${p[1]}</button>`).join('')}</div>
+${per==='C'?`<div class="g2"><label>From<input type="date" value="${f}" onchange="from=this.value;render()"></label><label>To<input type="date" value="${t}" onchange="to=this.value;render()"></label></div>`:`<div class="sm">${f} to ${t}</div>`}
+<div class="g3"><div class="st" style="background:var(--mint)"><span class="sm">Credits</span><b>${R(cr)}</b></div><div class="st" style="background:var(--peach)"><span class="sm">Debits</span><b>${R(dr)}</b></div><div class="st" style="background:var(--lav)"><span class="sm">Net</span><b>${R(cr-dr)}</b></div></div>
+<div class="card"><h2 style="margin-bottom:8px">By category</h2>${cs.length?cs.map(c=>`<div class="cb"><span>${esc(c[0])}</span><div class="bar"><i style="width:${Math.round(c[1]/dr*100)}%"></i></div><b>${R(c[1])}</b></div>`).join(''):'<div class="sm">Entry illa</div>'}</div>
+<button class="btn" onclick="dl()">Download PDF</button>
+<div class="card"><h2>Transactions (${L.length})</h2>${L.length?sorted(L).slice(0,30).map(row).join('')+(L.length>30?'<div class="sm">Latest 30 kaattuthu. PDF-la ellaam varum.</div>':''):'<div class="sm">Intha dates-la entry illa</div>'}</div>`}
+function vBud(){const p=typeof Notification!=='undefined'?Notification.permission:'unsupported';
+return `<h1>Budget and alerts</h1><div class="card"><label>Monthly budget (\u20B9)<input id="bg" type="number" inputmode="decimal" value="${S.budget/100}"></label><button class="btn" style="margin-top:12px" onclick="saveBud()">Save budget</button><div class="sm" style="margin-top:8px">80% and 100% aagumbodhu alert varum.</div></div>
+<div class="card"><h2>Daily reminder</h2><div style="display:flex;align-items:center;gap:12px;margin:10px 0"><input type="checkbox" id="rm" ${S.rem.on?'checked':''} onchange="S.rem.on=this.checked;save()"><label for="rm" style="font-size:15px;color:var(--ink)">Daily remind pannu</label></div><label>Time<input type="time" value="${S.rem.time}" onchange="setTime(this.value)"></label>
+<div class="chips" style="margin-top:12px"><button class="chip" style="background:var(--mint)" onclick="askPerm()">Phone notifications: ${p}</button><button class="chip" style="background:var(--mint)" onclick="notify('Kaasu Kanakku','Idhu oru test reminder')">Send test</button></div>
+<div class="sm" style="margin-top:8px">Reminders app open-a irukkumbodhu (or background-la) mattum varum. App close aanaal varadhu.</div></div>
+<div class="card"><h2>Bill reminders</h2>${sorted(S.bills.map(b=>({...b,d:b.due,id:b.id}))).reverse().map(b=>{const d=daysTo(b.due);return `<div class="row"><div style="flex:1"><b>${esc(b.t)}</b> ${R(b.a)}<div class="sm">${b.due}${b.rep?' \u00B7 monthly':''} \u00B7 ${d<0?'overdue':d===0?'today':'in '+d+' days'}</div></div><button class="x" aria-label="Delete bill" onclick="S.bills=S.bills.filter(x=>x.id!==${b.id});save();render()">\u2715</button></div>`}).join('')||'<div class="sm">Bill reminder illa</div>'}
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><label>Bill name<input id="bt" maxlength="30" placeholder="Eg: EB bill"></label><div class="g2"><label>Amount<input id="ba" type="number" inputmode="decimal"></label><label>Due date<input id="bd" type="date"></label></div><div style="display:flex;align-items:center;gap:12px"><input type="checkbox" id="br"><label for="br" style="font-size:14px;color:var(--ink)">Every month</label></div><button class="btn o" onclick="addBill()">Add bill reminder</button></div></div>
+<div class="card"><h2>Recent alerts</h2>${S.log.map(l=>`<div class="row"><div style="flex:1">${esc(l.m)}<div class="sm">${new Date(l.t).toLocaleString('en-IN')}</div></div></div>`).join('')||'<div class="sm">Innum alert varala</div>'}</div>`}
+function saveBud(){const v=Math.round(parseFloat($('#bg').value)*100);if(!(v>0)){toast('Sariyaana budget podunga');return}S.budget=v;delete S.al[today().slice(0,7)];save();checkBudget();toast('Budget save aachu');render()}
+function setTime(v){const n=new Date();if(v>pad(n.getHours())+':'+pad(n.getMinutes()))S.rem.last='';S.rem.time=v;save()}
+function askPerm(){if(typeof Notification==='undefined'){toast('Intha browser-la notifications support illa');return}Notification.requestPermission().then(p=>{toast('Notifications: '+p);render()}).catch(()=>toast('Permission kekka mudiyala'))}
+function addBill(){const t=$('#bt').value.trim(),a=Math.round(parseFloat($('#ba').value)*100),d=$('#bd').value;if(!t||!(a>0)||!d){toast('Name, amount, date moonum podunga');return}S.bills.push({id:Date.now(),t,a,due:d,rep:$('#br').checked,n:''});save();tick();render()}
+function sheet(){const cs=add.t==='d'?EC:CC;$('#sheet').innerHTML=`<div class="pn"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Add entry</h2><button class="x" aria-label="Close" onclick="closeAdd()">\u2715</button></div>
+<div class="g2"><button class="chip ${add.t==='d'?'on':''}" onclick="setT('d')">Expense</button><button class="chip ${add.t==='c'?'on':''}" onclick="setT('c')">Credit</button></div>
+<label>Amount (\u20B9)<input id="am" type="number" inputmode="decimal" value="${esc(add.a)}" oninput="add.a=this.value" placeholder="0"></label>
+<div class="chips">${cs.map(c=>`<button class="chip ${add.cat===c?'on':''}" onclick="add.cat='${c}';sheet()">${c}</button>`).join('')}</div>
+<label>Note (optional)<input maxlength="60" value="${esc(add.n)}" oninput="add.n=this.value"></label><label>Date<input type="date" value="${add.d}" onchange="add.d=this.value"></label><button class="btn" onclick="saveTx()">Save</button></div>`}
+function openAdd(){add={t:'d',cat:'Food',a:'',n:'',d:today()};sheet();$('#sheet').style.display='flex'}
+function closeAdd(){$('#sheet').style.display='none'}
+function setT(t){add.t=t;add.cat=t==='d'?'Food':'Salary';sheet()}
+function saveTx(){const v=Math.round(parseFloat(add.a)*100);if(!(v>0)){toast('Sariyaana amount podunga');return}
+S.tx.push({id:Date.now(),t:add.t,a:v,c:add.cat,n:add.n.trim().slice(0,60),d:add.d||today()});save();closeAdd();if(add.t==='d')checkBudget();render();toast('Save aachu')}
+function render(){$('#app').innerHTML={home:vHome,rep:vRep,bud:vBud}[tab]();['home','rep','bud'].forEach(t=>$('#n-'+t).className=t===tab?'on':'')}
+/* PDF */
+function pdf(f,t){const L=inR(f,t).sort((a,b)=>a.d.localeCompare(b.d)||a.id-b.id),cr=sum(L,'c'),dr=sum(L,'d'),ms=months(f,t),bt=S.budget*ms.length,P=[];let o='',y=0;
+const A=s=>String(s).replace(/[^\x20-\x7E]/g,'?').replace(/[\\()]/g,'\\$&'),M=p=>'Rs. '+num(p);
+const T=(s,x,yy,z,b,c)=>{o+=`BT /F${b?2:1} ${z} Tf ${c||'0.14 0.2 0.18'} rg ${x.toFixed(1)} ${842-yy} Td (${A(s)}) Tj ET\n`},TR=(s,x,yy,z,b,c)=>T(s,x-String(s).length*z*.53,yy,z,b,c);
+const Q=(x,yy,w,h,c)=>{o+=`${c} rg ${x} ${842-yy-h} ${w} ${h} re f\n`},TEAL='0.184 0.478 0.42',GR='0.37 0.435 0.416';
+const page=()=>{if(o)P.push(o);o='';y=50;T('Kaasu Kanakku',40,y,16,1,TEAL);TR('Expense Statement',555,y,10,0,GR);y+=26};
+page();T('Expense Statement',40,y,20,1);y+=18;T('Period: '+f+' to '+t+'   |   Generated: '+today(),40,y,10,0,GR);y+=18;
+[['Total credits',M(cr),'0.867 0.937 0.91'],['Total debits',M(dr),'0.992 0.91 0.843'],['Net balance',M(cr-dr),'0.894 0.875 0.969'],['Budget used',bt?Math.round(dr/bt*100)+'%':'-','0.949 0.965 0.953']].forEach((s,i)=>{Q(40+i*132,y,119,46,s[2]);T(s[0],48+i*132,y+16,9,0,GR);T(s[1],48+i*132,y+36,13,1)});y+=70;
+T('Budget vs spent (monthly budget '+M(S.budget)+')',40,y,11,1);y+=8;
+const mb=[];ms.forEach(m=>mb.push([m,sum(L.filter(x=>x.d.startsWith(m)),'d')]));
+Q(40,y,515,16,'0.9 0.925 0.91');T('Month',46,y+11,9,1);TR('Budget',300,y+11,9,1);TR('Spent',420,y+11,9,1);TR('Left',550,y+11,9,1);y+=16;
+mb.forEach(r=>{y+=16;T(r[0],46,y-4,9);TR(M(S.budget),300,y-4,9);TR(M(r[1]),420,y-4,9);const l=S.budget-r[1];TR(l>=0?M(l):'-'+M(-l),550,y-4,9,0,l<0?'0.7 0.33 0.1':'0.12 0.42 0.36')});y+=24;
+const cs=cats(L);T('Spending by category',40,y,11,1);y+=8;
+cs.forEach(c=>{y+=16;if(y>790){page();y+=8}T(c[0],46,y-4,9);Q(120,y-10,200,7,'0.9 0.925 0.91');Q(120,y-10,Math.max(1,200*c[1]/dr),7,TEAL);TR(M(c[1]),450,y-4,9);TR(Math.round(c[1]/dr*100)+'%',550,y-4,9,0,GR)});y+=24;
+if(y>740){page()}T('Transactions ('+L.length+')',40,y,11,1);y+=8;
+const hd=()=>{Q(40,y,515,16,'0.9 0.925 0.91');T('Date',46,y+11,9,1);T('Details',110,y+11,9,1);TR('Credit',450,y+11,9,1);TR('Debit',550,y+11,9,1);y+=16};hd();
+L.forEach(x=>{y+=16;if(y>800){page();y+=4;hd();y+=16}T(x.d,46,y-4,9);T(x.c+(x.n?' - '+x.n.slice(0,38):''),110,y-4,9);if(x.t==='c')TR(M(x.a),450,y-4,9,0,'0.12 0.42 0.36');else TR(M(x.a),550,y-4,9,0,'0.7 0.33 0.1')});
+P.push(o);const N=P.length;let out='%PDF-1.4\n';const off=[],ad=s=>{off.push(out.length);out+=s};
+ad('1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n');ad(`2 0 obj<</Type/Pages/Kids[${P.map((_,i)=>(5+i*2)+' 0 R').join(' ')}]/Count ${N}>>endobj\n`);
+ad('3 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>endobj\n');ad('4 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>endobj\n');
+P.forEach((c,i)=>{o='';TR('Kaasu Kanakku  |  Powered by AK  |  Page '+(i+1)+' of '+N,555,826,8,0,GR);c+=o;const n=5+i*2;ad(`${n} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${n+1} 0 R>>endobj\n`);ad(`${n+1} 0 obj<</Length ${c.length}>>stream\n${c}endstream\nendobj\n`)});
+const xr=out.length;out+=`xref\n0 ${off.length+1}\n0000000000 65535 f \n`+off.map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${off.length+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;return new TextEncoder().encode(out)}
+async function dl(){const[f,t]=range();if(f>t){toast('From date, To date-kku munnadi irukkanum');return}if(!inR(f,t).length){toast('Intha dates-la entry illa');return}
+try{const bl=new Blob([pdf(f,t)],{type:'application/pdf'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=`KaasuKanakku_${f}_to_${t}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('PDF download aagudhu. Downloads folder-la paarunga.')}catch(e){toast('Download aagala')}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();tick();setInterval(tick,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+setTimeout(()=>{const s=$('#sp');s.style.opacity=0;setTimeout(()=>s.remove(),450)},1700);
+</script></body></html>

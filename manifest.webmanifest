@@ -1,0 +1,32 @@
+{
+ "id": "./",
+ "name": "Kaasu Kanakku",
+ "short_name": "Kaasu Kanakku",
+ "description": "Simple expense tracker with budget alerts, reminders and PDF reports",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F2F6F3",
+ "theme_color": "#2F7A6B",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
