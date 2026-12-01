@@ -27,11 +27,11 @@ jobs:
           cp -r *.html *.css *.js *.json *.webmanifest *.png *.svg assets icons www/ 2>/dev/null || true
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Kaasu Kanakku" "com.ajith.kaasukanakku" --web-dir=www
+          npx cap init "Kaasu Kanakku" "com.ajith.kaakukanakku" --web-dir=www
           npx cap add android
           npx cap sync android
 
-            - name: Set custom app icon
+      - name: Set custom app icon
         run: |
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
           rm -f android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
@@ -51,13 +51,14 @@ jobs:
               cp "$ICON_SRC" "$dir/ic_launcher_foreground.png"
             done
           fi
+
       - name: Fix Kotlin duplicate classes
         run: |
           cat << 'EOF' >> android/app/build.gradle
 
           configurations.all {
-              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
-              exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+            exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+            exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
           }
           EOF
 
