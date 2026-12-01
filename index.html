@@ -126,4 +126,54 @@ try{const bl=new Blob([pdf(f,t)],{type:'application/pdf'}),u=URL.createObjectURL
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();tick();setInterval(tick,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 setTimeout(()=>{const s=$('#sp');s.style.opacity=0;setTimeout(()=>s.remove(),450)},1700);
-</script></body></html>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const b = document.createElement("button");
+  b.textContent = "☰ Menu";
+  b.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99999;padding:10px 14px;border:none;border-radius:999px;background:#0f4c81;color:#fff;font-weight:700;";
+  const m = document.createElement("div");
+  m.style.cssText = "display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:14px;";
+  m.innerHTML = `<div style="background:#fff;color:#111;width:100%;max-width:360px;border-radius:14px;padding:16px;font-family:sans-serif;">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><b>Menu & Settings</b><button id="x1" type="button">✕</button></div>
+    <input id="u1" placeholder="Username" style="width:100%;padding:8px;margin-bottom:8px;box-sizing:border-box;">
+    <input id="p1" type="password" placeholder="PIN / Password" style="width:100%;padding:8px;margin-bottom:8px;box-sizing:border-box;">
+    <button id="c1" type="button" style="padding:8px 12px;margin-right:6px;">Create Account</button>
+    <button id="l1" type="button" style="padding:8px 12px;margin-right:6px;">Login</button>
+    <button id="n1" type="button" style="padding:8px 12px;">Notify</button>
+    <p id="s1" style="font-size:12px;margin-top:10px;"></p>
+  </div>`;
+  document.body.append(b, m);
+  b.onclick = () => m.style.display = "flex";
+  m.querySelector("#x1").onclick = () => m.style.display = "none";
+  m.querySelector("#c1").onclick = () => {
+    const u = u1.value.trim().toLowerCase(), p = p1.value.trim();
+    if (!u || !p) return s1.textContent = "Username & PIN podunga";
+    const acc = JSON.parse(localStorage.getItem("kk_acc") || "{}");
+    acc[u] = p; localStorage.setItem("kk_acc", JSON.stringify(acc));
+    localStorage.setItem("kk_cur", u);
+    localStorage.setItem("kk_data_" + u, JSON.stringify(localStorage.getItem("kk_entries") || "[]"));
+    s1.textContent = "Account created: " + u;
+  };
+  m.querySelector("#l1").onclick = () => {
+    const u = u1.value.trim().toLowerCase(), p = p1.value.trim();
+    const acc = JSON.parse(localStorage.getItem("kk_acc") || "{}");
+    if (acc[u] !== p) return s1.textContent = "Thappana details";
+    localStorage.setItem("kk_cur", u);
+    const saved = JSON.parse(localStorage.getItem("kk_data_" + u) || "null");
+    if (saved) localStorage.setItem("kk_entries", JSON.stringify(saved));
+    s1.textContent = "Logged in as " + u;
+  };
+  m.querySelector("#n1").onclick = async () => {
+    const LN = window.Capacitor?.Plugins?.LocalNotifications;
+    if (LN) {
+      await LN.requestPermissions();
+      await LN.schedule({ notifications: [{ title: "Kaasu Kanakku", body: "Notification alert!", id: Date.now() % 100000 }] });
+    } else if ("Notification" in window) {
+      if (Notification.permission !== "granted") await Notification.requestPermission();
+      new Notification("Kaasu Kanakku", { body: "Notification alert!" });
+    }
+    s1.textContent = "Notification sent";
+  };
+});
+</script>
+</body>
