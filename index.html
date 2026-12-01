@@ -1,359 +1,722 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Kaasu Kanakku</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2F7A6B"><link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F2F6F3;--card:#FFFFFF;--ink:#23332F;--mut:#5E6F6A;--pri:#2F7A6B;--onp:#FFFFFF;--line:#DCE5E0;--mint:#DDEFE8;--peach:#FDE8D7;--lav:#E4DFF7;--bad:#B4531A;--good:#1F6B5C;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A18;--card:#1E2724;--ink:#E8F0ED;--mut:#9FB0AA;--pri:#4FB39F;--onp:#0F1B18;--line:#2E3A36;--mint:#22362F;--peach:#3A2D22;--lav:#2B2942;--bad:#F2A074;--good:#7FD6C2}}
-:root[data-theme="dark"]{--bg:#141A18;--card:#1E2724;--ink:#E8F0ED;--mut:#9FB0AA;--pri:#4FB39F;--onp:#0F1B18;--line:#2E3A36;--mint:#22362F;--peach:#3A2D22;--lav:#2B2942;--bad:#F2A074;--good:#7FD6C2}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif}
-button,input{font-family:inherit}
-#app{max-width:430px;margin:0 auto;padding:20px 16px 110px;display:flex;flex-direction:column;gap:14px}
-h1,h2{font-family:'Space Grotesk',sans-serif;margin:0}h1{font-size:24px}h2{font-size:18px}
-.card{background:var(--card);border-radius:22px;padding:16px}
-.hero{background:var(--pri);color:var(--onp);border-radius:26px;padding:20px}
-.big{font:700 38px 'Space Grotesk',sans-serif;margin:2px 0 12px}
-.bar{height:10px;background:rgba(128,128,128,.3);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:6px}.hero .bar{background:rgba(255,255,255,.3)}.hero .bar i{background:var(--onp)}
-.sp{display:flex;justify-content:space-between;font-size:13px;margin-top:8px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.sm{font-size:12px;color:var(--mut)}.st{border-radius:20px;padding:14px}.st b{font:700 19px 'Space Grotesk',sans-serif;display:block}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:0;border-radius:20px;padding:10px 14px;min-height:44px;background:var(--card);color:var(--ink);font-weight:600;font-size:13px}.chip.on{background:var(--pri);color:var(--onp)}
-input{width:100%;box-sizing:border-box;height:46px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:var(--card);color:var(--ink);font-size:15px}
-input[type=checkbox]{width:22px;height:22px}label{display:block;font-size:12px;color:var(--mut)}label input{margin-top:6px}
-.btn{width:100%;height:52px;border:0;border-radius:26px;background:var(--pri);color:var(--onp);font-weight:700;font-size:16px}.btn.o{background:transparent;border:1px solid var(--pri);color:var(--pri)}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
-.ic{width:40px;height:40px;border-radius:13px;background:var(--mint);color:var(--good);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.x{background:none;border:0;color:var(--mut);min-width:44px;min-height:44px;font-size:16px}
-.cb{display:flex;align-items:center;gap:10px;height:28px;font-size:13px}.cb .bar{flex:1}.cb span:first-child{width:72px}.cb b{width:84px;text-align:right}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(398px,calc(100% - 32px));height:64px;background:var(--card);border-radius:32px;box-shadow:0 4px 20px rgba(0,0,0,.16);display:flex;justify-content:space-around;align-items:center;z-index:5}
-nav button{background:none;border:0;color:var(--mut);font-weight:600;font-size:12px;min-width:56px;min-height:44px}nav button.on{color:var(--pri)}nav .plus{width:48px;height:48px;min-width:0;border-radius:24px;background:var(--pri);color:var(--onp);font-size:28px}
-.ov{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);transition:opacity .4s}
-#sheet{align-items:stretch;justify-content:flex-end;background:rgba(0,0,0,.45)}#sheet .pn{background:var(--bg);border-radius:28px 28px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto;max-width:430px;width:100%;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-#toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(398px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;z-index:30;box-shadow:0 6px 24px rgba(0,0,0,.3);display:none;box-sizing:border-box}
-</style></head><body>
-<div id="app"></div>
-<nav aria-label="Main"><button id="n-home" onclick="go('home')">Home</button><button id="n-rep" onclick="go('rep')">Reports</button><button class="plus" aria-label="Add entry" onclick="openAdd()">+</button><button id="n-bud" onclick="go('bud')">Alerts</button></nav>
-<div id="sheet" class="ov" style="display:none"></div><div id="toast" role="status"></div>
-<div id="sp" class="ov"><svg width="104" height="104" viewBox="0 0 512 512" role="img" aria-label="Kaasu Kanakku logo"><defs><clipPath id="c"><rect width="512" height="512" rx="120"/></clipPath></defs><g clip-path="url(#c)"><rect width="512" height="512" fill="#2F7A6B"/><path d="M316 0h64v140l-32-26-32 26z" fill="#F4A261"/><g fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><path d="M165 200H355"/><path d="M165 260H355"/><path d="M295 200a62 62 0 0 1 0 124H165l140 120"/></g></g></svg><h1 style="font-size:34px">Kaasu Kanakku</h1><div class="sm">Every rupee, tracked simply</div><div class="sm" style="margin-top:60px">Powered by <b>AK</b></div></div>
-<script>
-const K='kk1';let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-S=S||{tx:[],budget:3000000,rem:{on:true,time:'21:00',last:''},bills:[],al:{},log:[]};
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=p=>(p/100).toLocaleString('en-IN',{maximumFractionDigits:2}),R=p=>'\u20B9'+num(p);
-const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ymd(new Date());
-const sum=(l,t)=>l.filter(x=>x.t===t).reduce((a,x)=>a+x.a,0);
-const daysTo=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
-const nextM=d=>{const[y,m,a]=d.split('-').map(Number),dim=new Date(y,m+1,0).getDate();return ymd(new Date(y,m,Math.min(a,dim)))};
-const EC=['Food','Travel','Bills','Shopping','Health','Rent','Fun','Other'],CC=['Salary','Business','Gift','Other'];
-let tab='home',per='1Y',from='',to='',add={t:'d',cat:'Food',a:'',n:'',d:''};
-function range(){if(per==='C')return[from||today(),to||today()];const t=new Date(),m={'1M':1,'3M':3,'6M':6,'1Y':12}[per],f=new Date(t.getFullYear(),t.getMonth()-m+1,1);return[ymd(f),ymd(t)]}
-const inR=(f,t)=>S.tx.filter(x=>x.d>=f&&x.d<=t);
-const cats=l=>{const o={};l.filter(x=>x.t==='d').forEach(x=>o[x.c]=(o[x.c]||0)+x.a);return Object.entries(o).sort((a,b)=>b[1]-a[1])};
-const months=(f,t)=>{const o=[];let[y,m]=f.split('-').map(Number);const[y2,m2]=t.split('-').map(Number);while(y<y2||(y===y2&&m<=m2)){o.push(y+'-'+pad(m));m++;if(m>12){m=1;y++}}return o};
-function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',6500)}
-function notify(t,b){S.log.unshift({t:Date.now(),m:b});S.log=S.log.slice(0,8);save();toast(b);try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'){if(navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png'})).catch(()=>{});else new Notification(t,{body:b})}}catch(e){}try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}if(tab==='bud')render()}
-function checkBudget(){if(!S.budget)return;const m=today().slice(0,7),sp=sum(S.tx.filter(x=>x.d.startsWith(m)),'d'),p=sp/S.budget*100;
-if(p>=100&&S.al[m]!=='100'){S.al[m]='100';notify('Budget alert','Budget mudinjidhuchu! '+R(sp)+' selavu aayiduchu.')}
-else if(p>=80&&p<100&&!S.al[m]){S.al[m]='80';notify('Budget alert','Budget-la 80% selavu aayiduchu. '+R(S.budget-sp)+' mattum meedhi.')}save()}
-function tick(){const n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes()),td=today();
-if(S.rem.on&&hm>=S.rem.time&&S.rem.last!==td){S.rem.last=td;if(!S.tx.some(x=>x.d===td))notify('Kaasu Kanakku','Inniku selavu add panneengala? Oru nimisham eduthu note pannunga.');else save()}
-S.bills.forEach(b=>{const dd=daysTo(b.due),st=dd<0?'o':dd===0?'0':dd===1?'1':null;if(st&&b.n!==b.due+st){b.n=b.due+st;notify('Bill reminder',b.t+' '+R(b.a)+(st==='o'?' due date thaandiduchu':st==='0'?' inniku due':' naalaikku due'));if(b.rep&&st!=='1')b.due=nextM(b.due)}});save()}
-function go(t){tab=t;render()}
-const row=x=>`<div class="row"><div class="ic">${esc(x.c[0])}</div><div style="flex:1;min-width:0"><b>${esc(x.c)}</b><div class="sm">${esc(x.n||'')} ${x.d}</div></div><b style="color:var(--${x.t==='d'?'bad':'good'})">${x.t==='d'?'-':'+'}${R(x.a)}</b><button class="x" aria-label="Delete entry" onclick="del(${x.id})">\u2715</button></div>`;
-const sorted=l=>[...l].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
-function del(id){if(!confirm('Intha entry-a delete pannalaama?'))return;S.tx=S.tx.filter(x=>x.id!==id);save();render()}
-function vHome(){const m=today().slice(0,7),ml=S.tx.filter(x=>x.d.startsWith(m)),sp=sum(ml,'d'),cr=sum(ml,'c'),pc=S.budget?Math.round(sp/S.budget*100):0,left=S.budget-sp,td=sum(S.tx.filter(x=>x.d===today()),'d');
-return `<div><div class="sm">${new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</div><h1>Vanakkam</h1></div>
-<div class="hero"><div style="font-size:13px">Spent this month</div><div class="big">${R(sp)}</div><div class="bar"><i style="width:${Math.min(100,pc)}%"></i></div><div class="sp"><span>${pc}% of ${R(S.budget)}</span><span>${left>=0?R(left)+' left':R(-left)+' over'}</span></div></div>
-<div class="g3"><div class="st" style="background:var(--mint)"><span class="sm">Credits</span><b>${R(cr)}</b></div><div class="st" style="background:var(--lav)"><span class="sm">Balance</span><b>${R(cr-sp)}</b></div><div class="st" style="background:var(--peach)"><span class="sm">Today</span><b>${R(td)}</b></div></div>
-<h2>Recent</h2><div class="card">${S.tx.length?sorted(S.tx).slice(0,10).map(row).join(''):'<div class="sm">Innum entry illa. Keezha + thattunga.</div>'}</div>`}
-function vRep(){const[f,t]=range(),L=inR(f,t),cr=sum(L,'c'),dr=sum(L,'d'),cs=cats(L);
-return `<h1>Reports</h1><div class="chips">${[['1M','1 Month'],['3M','3 Months'],['6M','6 Months'],['1Y','1 Year'],['C','Custom']].map(p=>`<button class="chip ${per===p[0]?'on':''}" onclick="per='${p[0]}';render()">${p[1]}</button>`).join('')}</div>
-${per==='C'?`<div class="g2"><label>From<input type="date" value="${f}" onchange="from=this.value;render()"></label><label>To<input type="date" value="${t}" onchange="to=this.value;render()"></label></div>`:`<div class="sm">${f} to ${t}</div>`}
-<div class="g3"><div class="st" style="background:var(--mint)"><span class="sm">Credits</span><b>${R(cr)}</b></div><div class="st" style="background:var(--peach)"><span class="sm">Debits</span><b>${R(dr)}</b></div><div class="st" style="background:var(--lav)"><span class="sm">Net</span><b>${R(cr-dr)}</b></div></div>
-<div class="card"><h2 style="margin-bottom:8px">By category</h2>${cs.length?cs.map(c=>`<div class="cb"><span>${esc(c[0])}</span><div class="bar"><i style="width:${Math.round(c[1]/dr*100)}%"></i></div><b>${R(c[1])}</b></div>`).join(''):'<div class="sm">Entry illa</div>'}</div>
-<button class="btn" onclick="dl()">Download PDF</button>
-<div class="card"><h2>Transactions (${L.length})</h2>${L.length?sorted(L).slice(0,30).map(row).join('')+(L.length>30?'<div class="sm">Latest 30 kaattuthu. PDF-la ellaam varum.</div>':''):'<div class="sm">Intha dates-la entry illa</div>'}</div>`}
-function vBud(){const p=typeof Notification!=='undefined'?Notification.permission:'unsupported';
-return `<h1>Budget and alerts</h1><div class="card"><label>Monthly budget (\u20B9)<input id="bg" type="number" inputmode="decimal" value="${S.budget/100}"></label><button class="btn" style="margin-top:12px" onclick="saveBud()">Save budget</button><div class="sm" style="margin-top:8px">80% and 100% aagumbodhu alert varum.</div></div>
-<div class="card"><h2>Daily reminder</h2><div style="display:flex;align-items:center;gap:12px;margin:10px 0"><input type="checkbox" id="rm" ${S.rem.on?'checked':''} onchange="S.rem.on=this.checked;save()"><label for="rm" style="font-size:15px;color:var(--ink)">Daily remind pannu</label></div><label>Time<input type="time" value="${S.rem.time}" onchange="setTime(this.value)"></label>
-<div class="chips" style="margin-top:12px"><button class="chip" style="background:var(--mint)" onclick="askPerm()">Phone notifications: ${p}</button><button class="chip" style="background:var(--mint)" onclick="notify('Kaasu Kanakku','Idhu oru test reminder')">Send test</button></div>
-<div class="sm" style="margin-top:8px">Reminders app open-a irukkumbodhu (or background-la) mattum varum. App close aanaal varadhu.</div></div>
-<div class="card"><h2>Bill reminders</h2>${sorted(S.bills.map(b=>({...b,d:b.due,id:b.id}))).reverse().map(b=>{const d=daysTo(b.due);return `<div class="row"><div style="flex:1"><b>${esc(b.t)}</b> ${R(b.a)}<div class="sm">${b.due}${b.rep?' \u00B7 monthly':''} \u00B7 ${d<0?'overdue':d===0?'today':'in '+d+' days'}</div></div><button class="x" aria-label="Delete bill" onclick="S.bills=S.bills.filter(x=>x.id!==${b.id});save();render()">\u2715</button></div>`}).join('')||'<div class="sm">Bill reminder illa</div>'}
-<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><label>Bill name<input id="bt" maxlength="30" placeholder="Eg: EB bill"></label><div class="g2"><label>Amount<input id="ba" type="number" inputmode="decimal"></label><label>Due date<input id="bd" type="date"></label></div><div style="display:flex;align-items:center;gap:12px"><input type="checkbox" id="br"><label for="br" style="font-size:14px;color:var(--ink)">Every month</label></div><button class="btn o" onclick="addBill()">Add bill reminder</button></div></div>
-<div class="card"><h2>Recent alerts</h2>${S.log.map(l=>`<div class="row"><div style="flex:1">${esc(l.m)}<div class="sm">${new Date(l.t).toLocaleString('en-IN')}</div></div></div>`).join('')||'<div class="sm">Innum alert varala</div>'}</div>`}
-function saveBud(){const v=Math.round(parseFloat($('#bg').value)*100);if(!(v>0)){toast('Sariyaana budget podunga');return}S.budget=v;delete S.al[today().slice(0,7)];save();checkBudget();toast('Budget save aachu');render()}
-function setTime(v){const n=new Date();if(v>pad(n.getHours())+':'+pad(n.getMinutes()))S.rem.last='';S.rem.time=v;save()}
-function askPerm(){if(typeof Notification==='undefined'){toast('Intha browser-la notifications support illa');return}Notification.requestPermission().then(p=>{toast('Notifications: '+p);render()}).catch(()=>toast('Permission kekka mudiyala'))}
-function addBill(){const t=$('#bt').value.trim(),a=Math.round(parseFloat($('#ba').value)*100),d=$('#bd').value;if(!t||!(a>0)||!d){toast('Name, amount, date moonum podunga');return}S.bills.push({id:Date.now(),t,a,due:d,rep:$('#br').checked,n:''});save();tick();render()}
-function sheet(){const cs=add.t==='d'?EC:CC;$('#sheet').innerHTML=`<div class="pn"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Add entry</h2><button class="x" aria-label="Close" onclick="closeAdd()">\u2715</button></div>
-<div class="g2"><button class="chip ${add.t==='d'?'on':''}" onclick="setT('d')">Expense</button><button class="chip ${add.t==='c'?'on':''}" onclick="setT('c')">Credit</button></div>
-<label>Amount (\u20B9)<input id="am" type="number" inputmode="decimal" value="${esc(add.a)}" oninput="add.a=this.value" placeholder="0"></label>
-<div class="chips">${cs.map(c=>`<button class="chip ${add.cat===c?'on':''}" onclick="add.cat='${c}';sheet()">${c}</button>`).join('')}</div>
-<label>Note (optional)<input maxlength="60" value="${esc(add.n)}" oninput="add.n=this.value"></label><label>Date<input type="date" value="${add.d}" onchange="add.d=this.value"></label><button class="btn" onclick="saveTx()">Save</button></div>`}
-function openAdd(){add={t:'d',cat:'Food',a:'',n:'',d:today()};sheet();$('#sheet').style.display='flex'}
-function closeAdd(){$('#sheet').style.display='none'}
-function setT(t){add.t=t;add.cat=t==='d'?'Food':'Salary';sheet()}
-function saveTx(){const v=Math.round(parseFloat(add.a)*100);if(!(v>0)){toast('Sariyaana amount podunga');return}
-S.tx.push({id:Date.now(),t:add.t,a:v,c:add.cat,n:add.n.trim().slice(0,60),d:add.d||today()});save();closeAdd();if(add.t==='d')checkBudget();render();toast('Save aachu')}
-function render(){$('#app').innerHTML={home:vHome,rep:vRep,bud:vBud}[tab]();['home','rep','bud'].forEach(t=>$('#n-'+t).className=t===tab?'on':'')}
-/* PDF */
-function pdf(f,t){const L=inR(f,t).sort((a,b)=>a.d.localeCompare(b.d)||a.id-b.id),cr=sum(L,'c'),dr=sum(L,'d'),ms=months(f,t),bt=S.budget*ms.length,P=[];let o='',y=0;
-const A=s=>String(s).replace(/[^\x20-\x7E]/g,'?').replace(/[\\()]/g,'\\$&'),M=p=>'Rs. '+num(p);
-const T=(s,x,yy,z,b,c)=>{o+=`BT /F${b?2:1} ${z} Tf ${c||'0.14 0.2 0.18'} rg ${x.toFixed(1)} ${842-yy} Td (${A(s)}) Tj ET\n`},TR=(s,x,yy,z,b,c)=>T(s,x-String(s).length*z*.53,yy,z,b,c);
-const Q=(x,yy,w,h,c)=>{o+=`${c} rg ${x} ${842-yy-h} ${w} ${h} re f\n`},TEAL='0.184 0.478 0.42',GR='0.37 0.435 0.416';
-const page=()=>{if(o)P.push(o);o='';y=50;T('Kaasu Kanakku',40,y,16,1,TEAL);TR('Expense Statement',555,y,10,0,GR);y+=26};
-page();T('Expense Statement',40,y,20,1);y+=18;T('Period: '+f+' to '+t+'   |   Generated: '+today(),40,y,10,0,GR);y+=18;
-[['Total credits',M(cr),'0.867 0.937 0.91'],['Total debits',M(dr),'0.992 0.91 0.843'],['Net balance',M(cr-dr),'0.894 0.875 0.969'],['Budget used',bt?Math.round(dr/bt*100)+'%':'-','0.949 0.965 0.953']].forEach((s,i)=>{Q(40+i*132,y,119,46,s[2]);T(s[0],48+i*132,y+16,9,0,GR);T(s[1],48+i*132,y+36,13,1)});y+=70;
-T('Budget vs spent (monthly budget '+M(S.budget)+')',40,y,11,1);y+=8;
-const mb=[];ms.forEach(m=>mb.push([m,sum(L.filter(x=>x.d.startsWith(m)),'d')]));
-Q(40,y,515,16,'0.9 0.925 0.91');T('Month',46,y+11,9,1);TR('Budget',300,y+11,9,1);TR('Spent',420,y+11,9,1);TR('Left',550,y+11,9,1);y+=16;
-mb.forEach(r=>{y+=16;T(r[0],46,y-4,9);TR(M(S.budget),300,y-4,9);TR(M(r[1]),420,y-4,9);const l=S.budget-r[1];TR(l>=0?M(l):'-'+M(-l),550,y-4,9,0,l<0?'0.7 0.33 0.1':'0.12 0.42 0.36')});y+=24;
-const cs=cats(L);T('Spending by category',40,y,11,1);y+=8;
-cs.forEach(c=>{y+=16;if(y>790){page();y+=8}T(c[0],46,y-4,9);Q(120,y-10,200,7,'0.9 0.925 0.91');Q(120,y-10,Math.max(1,200*c[1]/dr),7,TEAL);TR(M(c[1]),450,y-4,9);TR(Math.round(c[1]/dr*100)+'%',550,y-4,9,0,GR)});y+=24;
-if(y>740){page()}T('Transactions ('+L.length+')',40,y,11,1);y+=8;
-const hd=()=>{Q(40,y,515,16,'0.9 0.925 0.91');T('Date',46,y+11,9,1);T('Details',110,y+11,9,1);TR('Credit',450,y+11,9,1);TR('Debit',550,y+11,9,1);y+=16};hd();
-L.forEach(x=>{y+=16;if(y>800){page();y+=4;hd();y+=16}T(x.d,46,y-4,9);T(x.c+(x.n?' - '+x.n.slice(0,38):''),110,y-4,9);if(x.t==='c')TR(M(x.a),450,y-4,9,0,'0.12 0.42 0.36');else TR(M(x.a),550,y-4,9,0,'0.7 0.33 0.1')});
-P.push(o);const N=P.length;let out='%PDF-1.4\n';const off=[],ad=s=>{off.push(out.length);out+=s};
-ad('1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n');ad(`2 0 obj<</Type/Pages/Kids[${P.map((_,i)=>(5+i*2)+' 0 R').join(' ')}]/Count ${N}>>endobj\n`);
-ad('3 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>endobj\n');ad('4 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>endobj\n');
-P.forEach((c,i)=>{o='';TR('Kaasu Kanakku  |  Powered by AK  |  Page '+(i+1)+' of '+N,555,826,8,0,GR);c+=o;const n=5+i*2;ad(`${n} 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${n+1} 0 R>>endobj\n`);ad(`${n+1} 0 obj<</Length ${c.length}>>stream\n${c}endstream\nendobj\n`)});
-const xr=out.length;out+=`xref\n0 ${off.length+1}\n0000000000 65535 f \n`+off.map(x=>String(x).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${off.length+1}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;return new TextEncoder().encode(out)}
-async function dl(){const[f,t]=range();if(f>t){toast('From date, To date-kku munnadi irukkanum');return}if(!inR(f,t).length){toast('Intha dates-la entry illa');return}
-try{const bl=new Blob([pdf(f,t)],{type:'application/pdf'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=`KaasuKanakku_${f}_to_${t}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('PDF download aagudhu. Downloads folder-la paarunga.')}catch(e){toast('Download aagala')}}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-render();tick();setInterval(tick,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
-setTimeout(()=>{const s=$('#sp');s.style.opacity=0;setTimeout(()=>s.remove(),450)},1700);
-<script>
-(function () {
-  const ACC_KEY = "kk_acc_v2", CUR_KEY = "kk_cur_v2";
-  const getAcc = () => { try { return JSON.parse(localStorage.getItem(ACC_KEY) || "{}"); } catch { return {}; } };
-  const setAcc = (o) => localStorage.setItem(ACC_KEY, JSON.stringify(o));
-  const curUser = () => localStorage.getItem(CUR_KEY) || "";
-  const dataKey = (u) => "kk_data_" + encodeURIComponent(u.trim().toLowerCase());
-
-  const snapAll = () => {
-    const out = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!k || k === ACC_KEY || k === CUR_KEY || k.startsWith("kk_data_")) continue;
-      out[k] = localStorage.getItem(k);
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaasu Kanakku</title>
+  <style>
+    :root {
+      --bg: #111315;
+      --surface: #1b1f24;
+      --surface-2: #242930;
+      --text: #f3f5f7;
+      --muted: #9aa4b0;
+      --accent: #2c7a67;
+      --accent-2: #e08e36;
+      --danger: #d9534f;
+      --ok: #2ea043;
+      --border: rgba(255, 255, 255, 0.1);
     }
-    return out;
-  };
-
-  const syncUser = () => {
-    const u = curUser();
-    if (u) localStorage.setItem(dataKey(u), JSON.stringify(snapAll()));
-  };
-
-  const restoreUser = (u) => {
-    try {
-      const raw = localStorage.getItem(dataKey(u));
-      if (!raw) return false;
-      const obj = JSON.parse(raw);
-      Object.keys(obj).forEach((k) => localStorage.setItem(k, obj[k]));
-      return true;
-    } catch { return false; }
-  };
-
-  async function sendNativeNotif(title, body) {
-    const LN = window.Capacitor?.Plugins?.LocalNotifications;
-    if (LN) {
-      const p = await LN.checkPermissions();
-      if (p.display !== "granted") await LN.requestPermissions();
-      await LN.schedule({
-        notifications: [{
-          title: title || "Kaasu Kanakku",
-          body: body || "Notification alert!",
-          id: Math.floor(Math.random() * 1000000) + 1,
-          schedule: { at: new Date(Date.now() + 300) }
-        }]
-      });
-      return true;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    if ("Notification" in window) {
-      if (Notification.permission !== "granted") await Notification.requestPermission();
-      if (Notification.permission === "granted") {
-        new Notification(title || "Kaasu Kanakku", { body: body || "Notification alert!" });
-        return true;
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    /* Splash Screen */
+    #kk-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #121417;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.3s ease;
+    }
+    #kk-splash.hide {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+    .kk-logo-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 700;
+      color: #fff;
+      position: relative;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .kk-logo-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 14px;
+      width: 10px;
+      height: 22px;
+      background: var(--accent-2);
+      border-bottom-left-radius: 3px;
+      border-bottom-right-radius: 3px;
+    }
+    .kk-app-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .kk-tagline {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 36px;
+    }
+    .kk-powered {
+      position: fixed;
+      bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      backdrop-filter: blur(8px);
+    }
+    .kk-powered span {
+      color: #f3f5f7;
+      font-weight: 700;
+    }
+    .kk-powered::before {
+      content: "✦";
+      color: var(--accent-2);
+      font-size: 11px;
+    }
+    .kk-enter-btn {
+      margin-top: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Top Bar & Drawer */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+    }
+    .hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .hdr-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .user-chip {
+      font-size: 12px;
+      background: rgba(44, 122, 103, 0.22);
+      color: #7ee2c6;
+      border: 1px solid rgba(44, 122, 103, 0.5);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    #kk-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 80;
+    }
+    #kk-drawer {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 270px;
+      height: 100%;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 90;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: left 0.22s ease;
+    }
+    #kk-drawer.open {
+      left: 0;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px 16px 84px;
+    }
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .card small {
+      color: var(--muted);
+      display: block;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    .card strong {
+      font-size: 16px;
+    }
+    .income { color: #5ce096; }
+    .expense { color: #ff7b72; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .panel h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    input, select {
+      flex: 1 1 130px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .btn.danger {
+      background: var(--danger);
+    }
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tx-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .tx-meta small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .status-note {
+      font-size: 12px;
+      color: #7ee2c6;
+      margin-top: 6px;
+    }
+
+    /* Bottom Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 60;
+    }
+    .bottom-nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .bottom-nav button.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    @media print {
+      header, .bottom-nav, #kk-drawer, #kk-drawer-backdrop, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .panel, .card, .tx-item {
+        background: #fff;
+        color: #000;
+        border-color: #ccc;
       }
     }
-    return false;
-  }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="kk-splash">
+    <div class="kk-logo-box">₹</div>
+    <div class="kk-app-title">Kaasu Kanakku</div>
+    <div class="kk-tagline">Every rupee, tracked simply</div>
+    <button type="button" class="kk-enter-btn" id="kk-enter-btn">Ulla Poga (Enter)</button>
+    <div class="kk-powered">Powered by <span>AK</span></div>
+  </div>
 
-  const origCreateURL = URL.createObjectURL.bind(URL);
-  URL.createObjectURL = function (blob) {
-    if (blob && blob.type === "application/pdf" && window.Capacitor?.Plugins?.Filesystem) {
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const b64 = String(reader.result).split(",")[1] || "";
-          const fname = "Kaasu-Kanakku-" + new Date().toISOString().slice(0, 10) + ".pdf";
-          const res = await window.Capacitor.Plugins.Filesystem.writeFile({
-            path: "Download/" + fname,
-            data: b64,
-            directory: "EXTERNAL_STORAGE",
-            recursive: true
-          });
-          await sendNativeNotif("PDF Downloaded", fname + " Downloads-la save aagiduchu.");
-          if (window.Capacitor.Plugins.Share && res?.uri) {
-            await window.Capacitor.Plugins.Share.share({ title: fname, url: res.uri, dialogTitle: "Open or Share PDF" });
-          }
-        } catch (e) {}
-      };
-      reader.readAsDataURL(blob);
-    }
-    return origCreateURL(blob);
-  };
+  <!-- Drawer -->
+  <div id="kk-drawer-backdrop"></div>
+  <aside id="kk-drawer">
+    <div style="font-weight:700; font-size:16px; margin-bottom:6px;">Kaasu Kanakku</div>
+    <button type="button" class="nav-btn active" data-view="home">🏠 Kanakku (Home)</button>
+    <button type="button" class="nav-btn" data-view="account">👤 Account & Users</button>
+    <button type="button" class="nav-btn" data-view="settings">⚙️ Settings & Alerts</button>
+  </aside>
 
-  setInterval(syncUser, 2500);
+  <!-- Header -->
+  <header>
+    <div class="hdr-left">
+      <button type="button" class="icon-btn" id="kk-menu-btn" aria-label="Menu">☰</button>
+      <div class="hdr-title">Kaasu Kanakku</div>
+    </div>
+    <button type="button" class="user-chip" id="kk-header-user">Guest</button>
+  </header>
 
-  document.addEventListener("DOMContentLoaded", () => {
-    if (curUser()) { restoreUser(curUser()); if (typeof render === "function") render(); }
-
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.textContent = "☰ Menu";
-    btn.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:99999;padding:10px 16px;border:none;border-radius:999px;background:#0f4c81;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.3);";
-
-    const modal = document.createElement("div");
-    modal.style.cssText = "display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.65);align-items:center;justify-content:center;padding:14px;";
-    modal.innerHTML = `
-      <div style="background:#fff;color:#111;width:100%;max-width:390px;border-radius:14px;padding:16px;font-family:sans-serif;max-height:90vh;overflow-y:auto;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <b style="font-size:16px;">Kaasu Kanakku</b>
-          <button id="kk-x" type="button" style="border:none;background:#e5e7eb;padding:4px 10px;border-radius:8px;font-weight:700;">✕</button>
+  <main>
+    <!-- Home View -->
+    <section id="view-home" class="view active">
+      <div class="cards">
+        <div class="card">
+          <small>Varavu (Income)</small>
+          <strong class="income" id="kk-sum-inc">₹0</strong>
         </div>
-
-        <div style="display:flex;gap:6px;margin-bottom:12px;">
-          <button id="kk-tab-menu" type="button" style="flex:1;padding:8px;border:none;border-radius:8px;background:#0f4c81;color:#fff;font-weight:600;">Menu</button>
-          <button id="kk-tab-set" type="button" style="flex:1;padding:8px;border:none;border-radius:8px;background:#e5e7eb;color:#111;font-weight:600;">Settings</button>
+        <div class="card">
+          <small>Selavu (Expense)</small>
+          <strong class="expense" id="kk-sum-exp">₹0</strong>
         </div>
-
-        <div id="kk-badge" style="font-size:12px;background:#f3f4f6;padding:8px;border-radius:8px;margin-bottom:10px;"></div>
-
-        <!-- MENU SECTION -->
-        <div id="kk-sec-menu">
-          <input id="kk-u" placeholder="Username / Mobile" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;">
-          <input id="kk-p" type="password" placeholder="PIN / Password" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;">
-          <div style="display:flex;gap:6px;margin-bottom:10px;">
-            <button id="kk-reg" type="button" style="flex:1;padding:8px;border:none;border-radius:8px;background:#0d9488;color:#fff;font-weight:600;">Create Account</button>
-            <button id="kk-log" type="button" style="flex:1;padding:8px;border:none;border-radius:8px;background:#0f4c81;color:#fff;font-weight:600;">Login</button>
-          </div>
-          <div style="display:flex;gap:6px;margin-bottom:8px;">
-            <button id="kk-pdf" type="button" style="flex:1;padding:8px;border:1px solid #0f4c81;border-radius:8px;background:#eff6ff;color:#0f4c81;font-weight:600;">Download PDF Report</button>
-            <button id="kk-out" type="button" style="padding:8px 12px;border:1px solid #dc2626;border-radius:8px;background:#fef2f2;color:#dc2626;font-weight:600;">Logout</button>
-          </div>
+        <div class="card">
+          <small>Meedhi (Balance)</small>
+          <strong id="kk-sum-bal">₹0</strong>
         </div>
-
-        <!-- SETTINGS SECTION -->
-        <div id="kk-sec-set" style="display:none;">
-          <button id="kk-ntf" type="button" style="width:100%;padding:9px;margin-bottom:8px;border:1px solid #0f4c81;border-radius:8px;background:#eff6ff;color:#0f4c81;font-weight:600;">Enable & Test Notification</button>
-          <button id="kk-bak" type="button" style="width:100%;padding:9px;margin-bottom:8px;border:1px solid #0d9488;border-radius:8px;background:#f0fdfa;color:#0f766e;font-weight:600;">Backup & Sync Entries Now</button>
-          <div style="font-size:12px;color:#4b5563;background:#f9fafb;padding:8px;border-radius:8px;">
-            <div><b>App:</b> Kaasu Kanakku (Android APK)</div>
-            <div><b>Storage:</b> Local + Account Auto-Sync</div>
-          </div>
-        </div>
-
-        <p id="kk-msg" style="font-size:12px;color:#0f4c81;margin:8px 0 0;min-height:16px;"></p>
       </div>
-    `;
 
-    document.body.append(btn, modal);
-    const $id = (id) => modal.querySelector("#" + id);
-    const updBadge = () => {
-      const u = curUser();
-      $id("kk-badge").textContent = u ? "Active Account: " + u + " (Auto-Sync ON)" : "Mode: Guest (Account login pannunga)";
-    };
+      <div class="panel no-print">
+        <h3>Pudhiya Entry Serkka</h3>
+        <form id="kk-tx-form">
+          <div class="row">
+            <select id="kk-tx-type">
+              <option value="expense">Selavu (-)</option>
+              <option value="income">Varavu (+)</option>
+            </select>
+            <input type="number" id="kk-tx-amt" placeholder="Thogai (₹)" min="1" step="any" required />
+            <input type="text" id="kk-tx-note" placeholder="Kurippu (e.g. Fuel, Food, Trip)" required />
+          </div>
+          <div class="row" style="margin-bottom:0;">
+            <button type="submit" class="btn">Save Entry</button>
+            <button type="button" class="btn secondary" id="kk-pdf-btn">📄 PDF / Print</button>
+          </div>
+        </form>
+      </div>
 
-    btn.onclick = () => { syncUser(); updBadge(); modal.style.display = "flex"; };
-    $id("kk-x").onclick = () => modal.style.display = "none";
+      <div class="panel">
+        <h3>Entries List</h3>
+        <div class="tx-list" id="kk-tx-list"></div>
+      </div>
+    </section>
 
-    $id("kk-tab-menu").onclick = () => {
-      $id("kk-sec-menu").style.display = "block";
-      $id("kk-sec-set").style.display = "none";
-      $id("kk-tab-menu").style.background = "#0f4c81"; $id("kk-tab-menu").style.color = "#fff";
-      $id("kk-tab-set").style.background = "#e5e7eb"; $id("kk-tab-set").style.color = "#111";
-    };
-    $id("kk-tab-set").onclick = () => {
-      $id("kk-sec-menu").style.display = "none";
-      $id("kk-sec-set").style.display = "block";
-      $id("kk-tab-set").style.background = "#0f4c81"; $id("kk-tab-set").style.color = "#fff";
-      $id("kk-tab-menu").style.background = "#e5e7eb"; $id("kk-tab-menu").style.color = "#111";
-    };
+    <!-- Account View -->
+    <section id="view-account" class="view">
+      <div class="panel">
+        <h3>Account & Multi-User Profile</h3>
+        <div class="row">
+          <input type="text" id="kk-user-input" placeholder="User Name / ID (e.g. Ajith)" />
+          <button type="button" class="btn" id="kk-login-btn">Switch / Save User</button>
+          <button type="button" class="btn secondary" id="kk-logout-btn">Guest</button>
+        </div>
+        <div id="kk-msg" class="status-note"></div>
+      </div>
 
-    $id("kk-reg").onclick = () => {
-      const u = $id("kk-u").value.trim().toLowerCase(), p = $id("kk-p").value.trim();
-      if (!u || !p) return $id("kk-msg").textContent = "Username & PIN podunga";
-      const acc = getAcc();
-      if (acc[u]) return $id("kk-msg").textContent = "Indha account already irukku. Login pannunga.";
-      acc[u] = p; setAcc(acc);
-      localStorage.setItem(CUR_KEY, u);
-      syncUser(); updBadge();
-      $id("kk-msg").textContent = "Account create aagiduchu: " + u;
-    };
+      <div class="panel">
+        <h3>Saved Users</h3>
+        <div id="kk-users-list" class="tx-list"></div>
+      </div>
+    </section>
 
-    $id("kk-log").onclick = () => {
-      const u = $id("kk-u").value.trim().toLowerCase(), p = $id("kk-p").value.trim();
-      const acc = getAcc();
-      if (!acc[u] || acc[u] !== p) return $id("kk-msg").textContent = "Username allathu PIN thappu";
-      localStorage.setItem(CUR_KEY, u);
-      restoreUser(u);
-      if (typeof render === "function") render();
-      updBadge();
-      $id("kk-msg").textContent = "Login successful! Pazhaya entries load aagiduchu.";
-    };
+    <!-- Settings View -->
+    <section id="view-settings" class="view">
+      <div class="panel">
+        <h3>Notifications & Backup</h3>
+        <div class="row">
+          <button type="button" class="btn" id="kk-notif-btn">🔔 Enable Notification</button>
+          <button type="button" class="btn secondary" id="kk-test-notif-btn">Test Alert</button>
+          <button type="button" class="btn secondary" id="kk-bak">☁️ Sync / Backup</button>
+        </div>
+        <div class="row" style="margin-top:8px; margin-bottom:0;">
+          <button type="button" class="btn danger" id="kk-clear-btn">Clear Current User Data</button>
+        </div>
+        <div id="kk-set-msg" class="status-note"></div>
+      </div>
+    </section>
+  </main>
 
-    $id("kk-out").onclick = () => {
-      syncUser();
-      localStorage.removeItem(CUR_KEY);
-      updBadge();
-      $id("kk-msg").textContent = "Logout aagiduchu (Entries safe-aa save aagirukku).";
-    };
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav no-print">
+    <button type="button" data-view="home" class="active">🏠 Kanakku</button>
+    <button type="button" data-view="account">👤 Account</button>
+    <button type="button" data-view="settings">⚙️ Settings</button>
+  </nav>
 
-    $id("kk-pdf").onclick = () => {
-      syncUser();
-      if (typeof dl === "function") {
-        dl();
-        $id("kk-msg").textContent = "PDF Report generate aaguthu...";
-      } else {
-        $id("kk-msg").textContent = "Reports tab-la irukkura Download PDF button-a press pannunga.";
-      }
-    };
-
-    $id("kk-ntf").onclick = async () => {
-      const ok = await sendNativeNotif("Kaasu Kanakku", "Notification & Settings active!");
-      $id("kk-msg").textContent = ok ? "Notification vandhirukkum paarunga!" : "Phone settings-la notification allow pannunga.";
-    };
-
-    $id("kk-bak").onclick = () => {
-      syncUser();
-      $id("kk-msg").textContent = curUser() ? "Ellaa entries-um account-la save aagiduchu!" : "First Menu-la account login pannunga.";
-    };
-  });
-})();
-</script>
   <script>
-  window.addEventListener("DOMContentLoaded", function () {
-    setTimeout(function () {
-      document.querySelectorAll('[id*="splash"], [class*="splash"], #preloader, .preloader').forEach(function (el) {
-        el.style.display = "none";
-        el.style.visibility = "hidden";
-        el.style.opacity = "0";
-        el.style.pointerEvents = "none";
+    (function () {
+      const $id = (id) => document.getElementById(id);
+      const STORAGE_KEY = "kaasu_kanakku_multi_v1";
+
+      function hideSplash() {
+        const sp = $id("kk-splash");
+        if (!sp) return;
+        sp.classList.add("hide");
+        sp.style.display = "none";
+        sp.style.visibility = "hidden";
+        sp.style.opacity = "0";
+        sp.style.pointerEvents = "none";
+      }
+
+      // Always allow splash dismissal quickly so app never hangs
+      window.addEventListener("DOMContentLoaded", () => {
+        hideSplash();
+        setTimeout(hideSplash, 400);
       });
-    }, 800);
-  });
-  window.addEventListener("error", function () {
-    setTimeout(function () {
-      document.querySelectorAll('[id*="splash"], [class*="splash"], #preloader, .preloader').forEach(function (el) {
-        el.style.display = "none";
+      setTimeout(hideSplash, 1200);
+      window.addEventListener("error", hideSplash);
+      window.addEventListener("unhandledrejection", hideSplash);
+      if ($id("kk-enter-btn")) {
+        $id("kk-enter-btn").addEventListener("click", hideSplash);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              return {
+                currentUser: parsed.currentUser || "Guest",
+                users: parsed.users && typeof parsed.users === "object" ? parsed.users : { Guest: [] }
+              };
+            }
+          }
+        } catch (_) {}
+        return { currentUser: "Guest", users: { Guest: [] } };
+      }
+
+      let state = loadState();
+      if (!state.users[state.currentUser]) {
+        state.users[state.currentUser] = [];
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function curUser() {
+        return state.currentUser && state.currentUser !== "Guest" ? state.currentUser : null;
+      }
+
+      function curEntries() {
+        if (!state.users[state.currentUser]) state.users[state.currentUser] = [];
+        return state.users[state.currentUser];
+      }
+
+      function fmt(n) {
+        return "₹" + Number(n || 0).toLocaleString("en-IN");
+      }
+
+      function switchView(viewName) {
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        const target = $id("view-" + viewName) || $id("view-home");
+        target.classList.add("active");
+
+        document.querySelectorAll(".bottom-nav button").forEach((b) => {
+          b.classList.toggle("active", b.dataset.view === viewName);
+        });
+        document.querySelectorAll("#kk-drawer .nav-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.view === viewName);
+        });
+        closeDrawer();
+      }
+
+      function openDrawer() {
+        $id("kk-drawer").classList.add("open");
+        $id("kk-drawer-backdrop").style.display = "block";
+      }
+
+      function closeDrawer() {
+        $id("kk-drawer").classList.remove("open");
+        $id("kk-drawer-backdrop").style.display = "none";
+      }
+
+      function renderAll() {
+        $id("kk-header-user").textContent = state.currentUser;
+        const entries = curEntries();
+
+        let inc = 0;
+        let exp = 0;
+        entries.forEach((t) => {
+          if (t.type === "income") inc += Number(t.amount || 0);
+          else exp += Number(t.amount || 0);
+        });
+        const bal = inc - exp;
+
+        $id("kk-sum-inc").textContent = fmt(inc);
+        $id("kk-sum-exp").textContent = fmt(exp);
+        $id("kk-sum-bal").textContent = fmt(bal);
+        $id("kk-sum-bal").className = bal < 0 ? "expense" : "income";
+
+        const listEl = $id("kk-tx-list");
+        if (!entries.length) {
+          listEl.innerHTML = '<div style="color:var(--muted); font-size:13px;">Innum entries illa. Mela oru entry serunga.</div>';
+        } else {
+          listEl.innerHTML = entries
+            .slice()
+            .reverse()
+            .map(
+              (t) => `
+              <div class="tx-item">
+                <div class="tx-meta">
+                  <div><strong>${escapeHtml(t.note)}</strong></div>
+                  <small>${escapeHtml(t.date || "")} • ${t.type === "income" ? "Varavu" : "Selavu"}</small>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <strong class="${t.type === "income" ? "income" : "expense"}">
+                    ${t.type === "income" ? "+" : "-"}${fmt(t.amount)}
+                  </strong>
+                  <button type="button" class="icon-btn" onclick="window.__kkDel('${t.id}')">✕</button>
+                </div>
+              </div>`
+            )
+            .join("");
+        }
+
+        const usersEl = $id("kk-users-list");
+        usersEl.innerHTML = Object.keys(state.users)
+          .map((u) => {
+            const count = (state.users[u] || []).length;
+            return `
+              <div class="tx-item">
+                <div>
+                  <strong>${escapeHtml(u)}</strong>
+                  <div><small style="color:var(--muted);">${count} entries</small></div>
+                </div>
+                <button type="button" class="btn secondary" onclick="window.__kkSwitch('${escapeJs(u)}')">Use</button>
+              </div>`;
+          })
+          .join("");
+      }
+
+      function escapeHtml(s) {
+        return String(s || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeJs(s) {
+        return String(s || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      }
+
+      window.__kkDel = function (id) {
+        state.users[state.currentUser] = curEntries().filter((t) => t.id !== id);
+        saveState();
+        renderAll();
+      };
+
+      window.__kkSwitch = function (name) {
+        if (!name) return;
+        state.currentUser = name;
+        if (!state.users[name]) state.users[name] = [];
+        saveState();
+        renderAll();
+        $id("kk-msg").textContent = "Active user: " + name;
+      };
+
+      $id("kk-menu-btn").addEventListener("click", openDrawer);
+      $id("kk-drawer-backdrop").addEventListener("click", closeDrawer);
+      $id("kk-header-user").addEventListener("click", () => switchView("account"));
+
+      document.querySelectorAll(".bottom-nav button, #kk-drawer .nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
       });
-    }, 300);
-  });
-</script>
+
+      $id("kk-tx-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const type = $id("kk-tx-type").value;
+        const amount = parseFloat($id("kk-tx-amt").value);
+        const note = $id("kk-tx-note").value.trim();
+        if (!note || isNaN(amount) || amount <= 0) return;
+
+        curEntries().push({
+          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+          type,
+          amount,
+          note,
+          date: new Date().toLocaleDateString("en-IN")
+        });
+        saveState();
+        $id("kk-tx-amt").value = "";
+        $id("kk-tx-note").value = "";
+        renderAll();
+      });
+
+      $id("kk-pdf-btn").addEventListener("click", function () {
+        window.print();
+      });
+
+      $id("kk-login-btn").addEventListener("click", function () {
+        const name = $id("kk-user-input").value.trim();
+        if (!name) return;
+        state.currentUser = name;
+        if (!state.users[name]) state.users[name] = [];
+        saveState();
+        renderAll();
+        $id("kk-msg").textContent = "User saved & selected: " + name;
+      });
+
+      $id("kk-logout-btn").addEventListener("click", function () {
+        state.currentUser = "Guest";
+        saveState();
+        renderAll();
+        $id("kk-msg").textContent = "Switched to Guest";
+      });
+
+      $id("kk-bak").addEventListener("click", function () {
+        saveState();
+        renderAll();
+        $id("kk-set-msg").textContent = curUser()
+          ? "Ellaa entries-um account-la save aagiduchu (" + state.currentUser + ")."
+          : "Local backup save aagiduchu (Guest).";
+      });
+
+      $id("kk-clear-btn").addEventListener("click", function () {
+        state.users[state.currentUser] = [];
+        saveState();
+        renderAll();
+        $id("kk-set-msg").textContent = state.currentUser + " entries clear pannittom.";
+      });
+
+      $id("kk-notif-btn").addEventListener("click", async function () {
+        if (!("Notification" in window)) {
+          $id("kk-set-msg").textContent = "Indha WebView-la browser notification illa; app alerts work aagum.";
+          return;
+        }
+        const perm = await Notification.requestPermission();
+        $id("kk-set-msg").textContent = "Notification permission: " + perm;
+      });
+
+      $id("kk-test-notif-btn").addEventListener("click", function () {
+        const msg = "Kaasu Kanakku: " + state.currentUser + " account active-aa irukku.";
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Kaasu Kanakku", { body: msg });
+        }
+        $id("kk-set-msg").textContent = msg;
+      });
+
+      renderAll();
+    })();
+  </script>
 </body>
+</html>
