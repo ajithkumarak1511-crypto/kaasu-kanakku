@@ -337,4 +337,23 @@ setTimeout(()=>{const s=$('#sp');s.style.opacity=0;setTimeout(()=>s.remove(),450
   });
 })();
 </script>
+  <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+      document.querySelectorAll('[id*="splash"], [class*="splash"], #preloader, .preloader').forEach(function (el) {
+        el.style.display = "none";
+        el.style.visibility = "hidden";
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+      });
+    }, 800);
+  });
+  window.addEventListener("error", function () {
+    setTimeout(function () {
+      document.querySelectorAll('[id*="splash"], [class*="splash"], #preloader, .preloader').forEach(function (el) {
+        el.style.display = "none";
+      });
+    }, 300);
+  });
+</script>
 </body>
